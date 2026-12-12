@@ -1,6 +1,6 @@
-# QuickResume — Resume & JD Formatter
+# QuickApply — AI Resume Tailoring & Job Match Scoring
 
-A full-stack application for parsing, formatting, scoring, and rewriting resumes against job descriptions. The UI is a single-file Streamlit app talking to a FastAPI backend with MongoDB.
+A full-stack application that parses resumes and job descriptions, scores how well they match, and uses an LLM to rewrite a resume for a specific role, with before/after match scores. The UI is a single-file Streamlit app talking to a FastAPI backend with MongoDB.
 
 ## ✨ Features
 
@@ -32,8 +32,8 @@ A full-stack application for parsing, formatting, scoring, and rewriting resumes
 .
 ├── backend/
 │   ├── server.py            # FastAPI app, 22 routes
-│   ├── requirements.txt     # 22 packages total (was 204)
-│   └── .env.example
+│   ├── requirements.txt
+│   └── .env.example         # copy to .env and fill in
 ├── frontend/
 │   ├── app.py               # Streamlit entry point + landing + auth forms
 │   ├── api_client.py        # httpx wrapper for all 22 routes
@@ -45,8 +45,9 @@ A full-stack application for parsing, formatting, scoring, and rewriting resumes
 │   ├── pages_rewriter.py
 │   ├── pages_match.py
 │   ├── pages_telegram.py
-│   └── src_react_legacy/    # old React/CRA source kept for reference
-├── tests/                   # pytest
+│   ├── pages_upload.py
+│   └── upload_extract.py    # PDF/DOCX text extraction
+├── tests/                   # pytest (in progress)
 └── README.md
 ```
 
@@ -136,11 +137,10 @@ BACKEND_URL=http://localhost:8001
 ## 🧪 Tests
 
 ```bash
-cd backend
 pytest -v
 ```
 
-10 tests covering auth, parsing, CRUD, downloads, telegram settings.
+The test suite is being built out in `tests/`.
 
 ## 📄 License
 
